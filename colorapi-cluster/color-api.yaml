@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: color-api
+spec:
+  selector:
+    matchLabels:
+      app: color-api
+  template:
+    metadata:
+      labels:
+        app: color-api
+    spec:
+      containers:
+      - name: color-api
+        image: thebasedtaka/color-api:latest
+        env:
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: mongodb-colordb-creds
+        - name: DB_PASSWORD          # MUST be named DB_PASSWORD (not PASSWORD)
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: mongodb-colordb-creds
+        - name: MONGODB_URI          # REQUIRED by the Go app
+          value: "mongodb://$(DB_USER):$(DB_PASSWORD)@mongodb-svc:27017/colordb?authSource=colordb"
+        - name: DATABASE_NAME
+          value: "colordb"
+        - name: COLLECTION_NAME
+          value: "colors"
+        ports:
+        - containerPort: 8080       # matches Go's listen port
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"

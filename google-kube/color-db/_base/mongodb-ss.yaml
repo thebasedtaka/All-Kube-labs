@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb-ss
+spec:
+  selector:
+    matchLabels:
+      app: mongodb
+  serviceName: mongodb-svc
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: mongodb
+    spec:
+      containers:
+      - name: mongodb
+        image: mongo:8.0.0
+        ports:
+        - containerPort: 27017
+          name: web
+        resources:
+          requests:
+            memory: '2Gi'
+            cpu: '1'
+          limits:
+            memory: '4Gi'
+            cpu: '2'
+        env:
+        - name: MONGO_INITDB_ROOT_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: USERNAME
+              name: mongodb-root-creds
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: PASSWORD
+              name: mongodb-root-creds
+        - name: DB_NAME
+          value: colordb
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              key: USERNAME
+              name: mongodb-colordb-creds
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: PASSWORD
+              name: mongodb-colordb-creds
+        volumeMounts:
+        - name: mongodb-init-config
+          mountPath: /docker-entrypoint-initdb.d
+      volumes:
+      - name: mongodb-init-config
+        configMap:
+          name: mongodb-init-colordb
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: topology.kubernetes.io/zone
+                operator: In
+                values:
+                - us-central1-a
+                - us-central1-b
+                - us-central1-c
+                - us-central1-f
+  volumeClaimTemplates:
+  - metadata:
+      name: mongdb-data
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: standard-rwo
+      resources:
+        requests:
+          storage: 1Gi

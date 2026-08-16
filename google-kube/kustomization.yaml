@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: dev
+
+resources:
+  - namespaces/dev.yaml
+  - shared-config/dev/
+  - color-db/dev/
+  - color-api/

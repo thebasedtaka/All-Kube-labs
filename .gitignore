@@ -1,0 +1,26 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local environment files
+.env
+.env.*
+*.pem
+*.key
+kubeconfig*
+
+# Logs and temp files
+*.log
+*.tmp
+tmp/
+temp/
+
+# Python cache (if any tooling is added later)
+__pycache__/
+*.pyc

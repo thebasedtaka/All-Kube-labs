@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: color-api
+spec:
+  selector:
+    matchLabels:
+      app: color-api
+  template:
+    metadata:
+      labels:
+        app: color-api
+    spec:
+      containers:
+      - name: color-api
+        image: thebasedtaka/color-api:2.1.0
+        resources:
+          requests:
+            memory: '64Mi'
+            cpu: '250m'
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        env:
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              key: USERNAME
+              name: mongodb-colordb-creds
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: PASSWORD
+              name: mongodb-colordb-creds
+        - name: DB_NAME
+          value: colordb
+        - name: DB_HOST
+          value: mongodb-svc
+        - name: COLLECTION_NAME
+          value: colors
+        ports:
+        - containerPort: 8080
