@@ -1,71 +1,72 @@
-# Kubernetes Learning Projects
+# Kubernetes Lab Repository
 
-This repository is a collection of hands-on Kubernetes labs and mini-projects covering infrastructure, deployment patterns, autoscaling, security, and containerized application workflows.
+This repository is my personal Kubernetes lab and learning workspace. It contains hands-on exercises, manifest examples, and small deployment projects I built while practicing Kubernetes concepts such as workloads, services, autoscaling, security, and cluster configuration.
+
+## Purpose
+
+This repo is meant to document my learning progress and serve as a reference for future Kubernetes work. It includes both small focused labs and more complete example setups for deployment patterns.
 
 ## Repository structure
 
 ### 1. autoscaling
-Contains exercises and manifests for Kubernetes autoscaling concepts.
+My practice area for Kubernetes autoscaling.
 
 - `hpa-cpu/` — CPU-based Horizontal Pod Autoscaler examples
-- `hpa-queue/` — queue-based autoscaling lab with Prometheus and custom metrics
-- `starter/` — sample app and monitoring resources
-- `utils/` — traffic generation helper scripts
+- `hpa-queue/` — queue-based scaling experiments with metrics and monitoring
+- `starter/` — sample workloads and supporting configs
+- `utils/` — helper scripts for generating traffic
 
 ### 2. colorapi-cluster
-A small cluster-style project focused on a Go API and MongoDB deployment on Kubernetes.
+A small app deployment lab featuring a Go API and MongoDB on Kubernetes.
 
-- `color-api.yaml` / `color-svc.yaml` — application deployment and service manifests
-- `mongodb-*.yaml` — MongoDB StatefulSet and service configuration
-- `mongodb-init-*` — database initialization and credentials
-- `go-api/` — Go API source and Dockerfile
+- `color-api.yaml` / `color-svc.yaml` — API deployment and service
+- `mongodb-*.yaml` — MongoDB StatefulSet and service setup
+- `mongodb-init-*` — database initialization and secret configuration
+- `go-api/` — Go service source and container build files
 
 ### 3. google-kube
-A more structured Kubernetes environment, organized by environment and shared config.
+A multi-environment Kubernetes setup used for practicing deployment organization and environment-specific overlays.
 
 - `namespaces/` — namespace definitions
-- `color-api/` — API deployment overlays for dev/prod
-- `color-db/` — MongoDB manifests and overlays
-- `shared-config/` — shared policies and networking configuration
+- `color-api/` — application manifests for dev and prod
+- `color-db/` — database manifests and config
+- `shared-config/` — reusable policy and networking configuration
 
 ### 4. kubernetes-security
-Security-focused exercises and RBAC examples.
+My RBAC and security lab work.
 
-- `rbac/` — role bindings, cluster roles, and access control objects
+- `rbac/` — roles, role bindings, and cluster role examples
 
 ### 5. run-container
-A larger course-style repository of Kubernetes exercises and examples.
+A broader reference set of Docker and Kubernetes exercises, configs, and practice materials.
 
-- `kubernetes-course/` — lessons, exercises, configs, and sample manifests for Docker/Kubernetes training
+- `kubernetes-course/` — labs and examples used during study and practice
 
-## Learning goals
+## What I am practicing here
 
-This workspace demonstrates:
+- Kubernetes object management and YAML manifests
+- Deployment, service, and StatefulSet patterns
+- Autoscaling with HPA and metrics-based scaling
+- Monitoring and observability basics
+- RBAC and access control
+- Multi-environment deployment structure
+- Local Kubernetes workflows using Minikube or similar tools
 
-- Kubernetes object management and manifests
-- Services, stateful workloads, and networking
-- Horizontal Pod Autoscaling
-- Monitoring and metrics integration
-- RBAC and security fundamentals
-- Deploying applications in dev/prod patterns
-- Local cluster workflow and lab practice
+## Workflow
 
-## Suggested workflow
-
-1. Start with the smaller labs in `autoscaling/` and `kubernetes-security/`.
-2. Move to the application deployment patterns in `colorapi-cluster/` and `google-kube/`.
-3. Use `run-container/` as a broader reference and practice set.
-4. Apply manifest files with `kubectl` against a local cluster such as Minikube, Kind, or a managed Kubernetes environment.
+1. Explore the smaller lab folders first.
+2. Apply the manifests to a local cluster for hands-on testing.
+3. Use the app and database examples to understand service connectivity and persistence.
+4. Extend the labs with my own experiments and adjustments.
 
 ## Notes
 
-- This project is intended for learning and experimentation.
-- Avoid committing secrets, credentials, or real production values.
-- The repository includes sample YAML, labs, and exercise materials rather than a single production deployment.
+- This repository is for learning, experimentation, and personal reference.
+- Secrets and credentials should never be committed to GitHub.
+- Some folders are intentionally instructional and may contain example resources rather than production-ready setups.
 
-## Recommended next steps before GitHub upload
+## Next steps
 
-- Review each directory for sensitive data or credentials.
-- Add a license if you want to make it publicly reusable.
-- Commit with a clear initial message, for example: `Initial Kubernetes learning repo`.
-- Publish to GitHub and optionally add a project description and tags.
+- Review all manifests for sensitive data before publishing.
+- Add a license if I want to make the repo publicly reusable.
+- Push the repo to GitHub and use a clear project description.
